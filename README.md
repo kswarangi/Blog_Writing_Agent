@@ -1,13 +1,3 @@
----
-title: Autonomous Blog Agent
-emoji: 📝
-colorFrom: indigo
-colorTo: purple
-sdk: streamlit
-app_file: app.py
-pinned: false
----
-
 # 📝 Autonomous Blog-Writing Agent
 
 An agentic system (LangGraph) that **plans, researches, writes, self-critiques, and

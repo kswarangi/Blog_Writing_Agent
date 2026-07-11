@@ -13,6 +13,15 @@ import os
 
 import streamlit as st
 
+# Streamlit Community Cloud supplies secrets via st.secrets. Mirror them into env vars
+# BEFORE importing the backend (config.py reads os.getenv at import time). No-op locally
+# / on other hosts where st.secrets is empty.
+try:
+    for _k, _v in st.secrets.items():
+        os.environ.setdefault(_k, str(_v))
+except Exception:
+    pass
+
 from src import config as cfg
 from src.graph import build_graph
 
